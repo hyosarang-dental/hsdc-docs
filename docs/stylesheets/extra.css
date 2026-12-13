@@ -1,7 +1,0 @@
-/*
- * Legacy stylesheet entrypoint.
- *
- * The active stylesheet order is now declared in mkdocs.yml so the browser
- * can load each layer directly:
- *   tokens.css -> base.css -> components.css -> fees.css -> certificates.css
- */
