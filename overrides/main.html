@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block hero %}
+  {% if page.meta and page.meta.band_title %}
+    <section class="sg-band">
+      <div class="sg-band__inner md-grid">
+        <h1 class="sg-band__title">{{ page.meta.band_title }}</h1>
+        {% if page.meta.band_intro %}
+          <p class="sg-band__intro">{{ page.meta.band_intro }}</p>
+        {% endif %}
+        {% if page.meta.band_meta %}
+          <p class="sg-band__meta">{{ page.meta.band_meta }}</p>
+        {% endif %}
+        {% if page.meta.chips %}
+          <nav class="sg-chips" aria-label="분류 바로가기">
+            {% for chip in page.meta.chips %}
+              <a class="sg-chip" href="#{{ chip.id }}">{{ chip.label }}<span class="sg-chip__count">{{ chip.count }}</span></a>
+            {% endfor %}
+          </nav>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}
+
+{% block site_nav %}{% endblock %}
+
+{% block content %}
+  {{ page.content }}
+{% endblock %}

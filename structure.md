@@ -10,116 +10,103 @@ hsdc-docs/
 ├─ requirements.txt
 ├─ handoff.md
 ├─ structure.md
-├─ .github/
-│  └─ workflows/
-│     └─ pages.yml
-├─ scripts/
-│  └─ serve.py
+├─ .github/workflows/pages.yml
+├─ hooks/
+│  └─ fee_list.py          # CSV → 점선 가격 목록 렌더링
+├─ overrides/              # Material 테마 오버라이드
+│  ├─ main.html            # 틸 띠(band), 사이드바 제거
+│  └─ partials/
+│     ├─ header.html       # 로고 + 상단 메뉴 + 검색
+│     └─ footer.html
 └─ docs/
    ├─ index.md
    ├─ certificates.md
    ├─ certificate-fees.md
    ├─ non-covered-fees.md
+   ├─ assets/logo.png
    ├─ data/
    │  ├─ Certificated-*.csv
-   │  ├─ Noninsured-*.csv
-   │  └─ certificate-fees.csv
-   ├─ javascripts/
-   │  └─ fee-count.js
+   │  └─ Noninsured-*.csv
    └─ stylesheets/
       ├─ tokens.css
       ├─ base.css
       ├─ components.css
       ├─ home.css
       ├─ fees.css
-      ├─ certificates.css
-      └─ extra.css
+      └─ certificates.css
 ```
+
+디자인 기준: 원내 서식과 같은 브랜드 컬러(틸 `#0E5B57`, 민트 `#CFE3DF`, 잉크 `#1A1A1A`, 회색 `#555`)와 나눔명조(제목·숫자), Noto Sans KR(본문)을 씁니다. 홈은 흰 바탕 첫 화면이고, 나머지 세 페이지는 상단에 틸 띠가 있습니다.
 
 ## 2. Markdown Pages
 
 | 파일 | 역할 | 주요 CSS 스코프 |
 |---|---|---|
-| `docs/index.md` | 문서형 안내 허브. 환자가 먼저 볼 3개 안내 페이지를 순서형 링크로 연결 | `.page-home` |
-| `docs/certificates.md` | 치아보험 서류 발급 절차, 준비물, 사전 신청 CTA, 보험사 앱 청구 흐름 | `.page-certificates` |
-| `docs/certificate-fees.md` | 제증명서 발급 비용. CSV 4개를 `read_csv()`로 출력 | `.page-fees`, `.fee-table`, `.fee-section` |
-| `docs/non-covered-fees.md` | 비급여 수가표. CSV 8개를 `read_csv()`로 출력 | `.page-fees`, `.fee-table`, `.fee-section` |
+| `docs/index.md` | 홈. 흰 바탕 첫 화면, 안내 카드 3개, 태그라인, 보는 순서 | `.page-home`, `.home-*` |
+| `docs/certificates.md` | 치아보험 서류 발급 절차 3단계 | `.page-certificates`, `.cert-*` |
+| `docs/certificate-fees.md` | 제증명서 발급 비용. CSV 4개 | `.page-fees`, `.fee-*` |
+| `docs/non-covered-fees.md` | 비급여 수가표. CSV 8개 | `.page-fees`, `.fee-*` |
 
-페이지 전용 UI는 반드시 페이지 루트 스코프 안에 둡니다. 예를 들어 홈 전용 요소는 `.page-home`, 발급 안내 전용 요소는 `.page-certificates`, 비용표 전용 요소는 `.page-fees` 아래에서만 스타일링합니다.
+### 틸 띠 (front matter)
+
+페이지 front matter에 `band_title`이 있으면 `overrides/main.html`이 본문 위에 틸 띠를 그립니다. 이때 본문에는 `# 제목`을 쓰지 않습니다.
+
+```yaml
+---
+band_title: 제증명서 발급 비용
+band_intro: 띠 안의 안내 문장
+band_meta: 2026년 4월 15일 기준
+---
+```
 
 ## 3. Stylesheet Layers
 
-`mkdocs.yml`의 `extra_css` 로딩 순서는 아래 기준을 유지합니다.
-
-```yaml
-extra_css:
-  - stylesheets/tokens.css
-  - stylesheets/base.css
-  - stylesheets/components.css
-  - stylesheets/home.css
-  - stylesheets/fees.css
-  - stylesheets/certificates.css
-```
-
 | 파일 | 책임 |
 |---|---|
-| `tokens.css` | 폰트 import, Soft Sage 색상 토큰, Material CSS 변수 |
-| `base.css` | 전역 타이포그래피, 헤더, 검색, 좌측 네비, 기본 admonition, footer, 스크롤바 |
-| `components.css` | 여러 페이지에서 재사용하는 `eyebrow`, `doc-meta`, `quick-jump` |
-| `home.css` | 홈 문서 허브 전용 링크 리스트, 안내 라인, 확인 순서 |
-| `fees.css` | 수가표 테이블, 가격 열, 섹션 번호, fine print |
-| `certificates.css` | 발급 안내 페이지의 PART 구조, key points, CTA, tip line, steps |
-| `extra.css` | 레거시 entrypoint 안내만 남긴 빈 호환 파일 |
+| `tokens.css` | 폰트 import, 브랜드 색상 토큰, Material CSS 변수 |
+| `base.css` | 전역 타이포그래피, 헤더·검색, 틸 띠, 푸터, 레이아웃 폭 |
+| `components.css` | 분류 칩, 안내 박스(`.sg-note`), 버튼, 왼쪽 제목 + 오른쪽 본문 구획(`.sg-split`) |
+| `home.css` | 홈 전용 |
+| `fees.css` | 점선 가격 목록 |
+| `certificates.css` | 발급 안내 전용 |
 
-## 4. Fee Table Contract
+## 4. Fee List Contract
 
-수가표는 Markdown에서 각 `read_csv()`를 아래처럼 감쌉니다.
+비용 페이지는 front matter에 분류와 CSV를 적고, 본문에 `{{ fee_sections }}`를 둡니다. `hooks/fee_list.py`가 빌드할 때 CSV를 읽어 점선 목록과 띠의 분류 칩(항목 수 포함)을 만듭니다.
 
-```markdown
-## 진단서 { .fee-section }
-
-<div class="fee-table" markdown>
-
-{{ read_csv('Certificated-Diagnosis.csv') }}
-
-</div>
+```yaml
+fee_note_style: tag        # tag: 비고를 작은 태그로, note: 비고를 이름 아래 한 줄로
+fee_categories:
+  - {id: implant, label: 임플란트, csv: Noninsured-Implant.csv}
+  - {id: cosmetic, label: 미용, csv: Noninsured-Cosmetic-Taxable.csv, side: 부가세 10% 포함, hide_notes: true}
 ```
 
-규칙:
+CSV 규칙:
 
-- `.fee-table`이 있는 표만 수가표 스타일을 받습니다.
-- `.fee-section`은 `fee-count.js`가 행 수를 세어 `data-count`를 붙입니다.
-- `fee-count.js`는 헤더 텍스트가 `비용`인 열을 찾아 `.price` 클래스를 붙입니다.
-- 숫자만 세리프 폰트가 필요할 때 `fee-count.js`가 숫자를 `<span class="num">`으로 감쌉니다.
-- 비용 열 CSS는 열 위치 추정 대신 `.price` 클래스만 사용합니다.
+- 열 순서는 `이름, 단위, 비용, 비고`입니다. 첫 줄은 머리글이라 건너뜁니다.
+- 비용이 `원`으로 끝나면 숫자만 명조로 크게, `원`은 작게 표시합니다. `무료`처럼 숫자가 아니면 틸색 글자로 표시합니다.
+- 비고가 비어 있거나 `-`, `—`이면 표시하지 않습니다.
+- `side`는 분류 제목 아래 틸색 한 줄, `hide_notes: true`는 그 분류의 비고를 숨깁니다.
 
 ## 5. Data And Legacy Files
 
-현재 운영 데이터는 `docs/data/Certificated-*.csv`와 `docs/data/Noninsured-*.csv`입니다.
-
-정리 후보:
+정리 후보 (현재 빌드에서 쓰지 않음):
 
 - `docs/build_fees.py`
 - `docs/hooks/fees_hook.py`
 - `docs/data/certificate-fees.csv`
-
-위 파일들은 초기 단일 CSV 방식의 흔적으로 보이며, 현재 `mkdocs.yml`에는 hook 등록이 없습니다. 삭제 전에는 실제 운영에서 참조 중인지 한 번 더 확인합니다.
+- `docs/stylesheets/extra.css`
 
 ## 6. Local Verification
 
-빌드 확인:
+Windows 원장 PC 기준입니다. PATH의 `python`은 3.7이라 반드시 `.venv`의 파이썬을 씁니다.
 
-```bash
-.venv/bin/mkdocs build --strict
+```powershell
+.venv\Scripts\python.exe -m mkdocs build --strict
+.venv\Scripts\python.exe -m mkdocs serve -a 127.0.0.1:8765
 ```
 
-프리뷰 서버:
-
-```bash
-.venv/bin/python scripts/serve.py -a 0.0.0.0:8000
-```
-
-`8000` 포트가 이미 사용 중이면 다른 포트를 사용합니다.
+8000 포트는 3Shape 서비스가 쓰고 있어 8765를 씁니다.
 
 ## 7. GitHub Pages Deployment
 

@@ -1,0 +1,23 @@
+<header class="md-header sg-header" data-md-component="header">
+  <nav class="md-header__inner md-grid sg-header__inner" aria-label="{{ lang.t('header') }}">
+    <a href="{{ nav.homepage.url | url }}" class="sg-logo" aria-label="{{ config.site_name }} 홈">
+      <img src="{{ 'assets/logo.png' | url }}" alt="효사랑치과" width="128" height="40">
+    </a>
+    <div class="sg-header__end">
+      <div class="sg-nav" aria-label="안내문">
+        {% for item in nav %}
+          <a href="{{ item.url | url }}" class="sg-nav__link{% if item.active %} is-active{% endif %}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </div>
+      {% if "material/search" in config.plugins %}
+        {% set search = config.plugins["material/search"] | attr("config") %}
+        {% if search.enabled %}
+          <label class="md-header__button md-icon sg-search-toggle" for="__search" aria-label="{{ lang.t('search.placeholder') }}">
+            {% include ".icons/material/magnify.svg" %}
+          </label>
+          {% include "partials/search.html" %}
+        {% endif %}
+      {% endif %}
+    </div>
+  </nav>
+</header>

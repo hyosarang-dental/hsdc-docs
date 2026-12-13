@@ -7,14 +7,12 @@ repo_name: hyosarang-dental/hsdc-docs
 
 theme:
   name: material
+  custom_dir: overrides
   language: ko
-  font:
-    text: Pretendard
-    code: JetBrains Mono
+  favicon: assets/logo.png
+  font: false
   features:
     - navigation.top
-    - navigation.instant
-    - navigation.tracking
     - search.suggest
     - search.highlight
     - content.code.copy
@@ -25,8 +23,9 @@ theme:
 
 plugins:
   - search
-  - table-reader:
-      data_path: docs/data
+
+hooks:
+  - hooks/fee_list.py
 
 extra_css:
   - stylesheets/tokens.css
@@ -35,9 +34,6 @@ extra_css:
   - stylesheets/home.css
   - stylesheets/fees.css
   - stylesheets/certificates.css
-
-extra_javascript:
-  - javascripts/fee-count.js
 
 markdown_extensions:
   - admonition

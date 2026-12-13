@@ -1,41 +1,37 @@
-/* Fonts */
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fonts: 원내 서식과 같은 나눔명조(제목·숫자) + Noto Sans KR(본문) */
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
 
-/* Design tokens */
+/* Design tokens: 원내 서식 브랜드 컬러 */
 :root {
-  --sg-bg: #f8f7f3;
-  --sg-surface: #ffffff;
-  --sg-border: #e8e5dc;
-  --sg-border-strong: #d6d2c5;
-  --sg-ink: #1f2722;
-  --sg-body: #3a443e;
-  --sg-muted: #7a8279;
-  --sg-muted-soft: #a6ab9f;
-  --sg-accent: #527a63;
-  --sg-accent-deep: #2f5142;
-  --sg-accent-soft: #e6ede9;
-  --sg-table-head: #f2f0ea;
+  --sg-teal: #0e5b57;
+  --sg-teal-deep: #093c39;
+  --sg-mint: #cfe3df;
+  --sg-ink: #1a1a1a;
+  --sg-body: #333333;
+  --sg-muted: #555555;
+  --sg-line: #d5dbda;
+  --sg-leader: #9a9a9a;
+  --sg-soft: #f5f7f7;
+  --sg-white: #ffffff;
 
-  --sg-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-  --sg-serif: 'Noto Serif KR', ui-serif, serif;
-  --sg-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  --sg-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --sg-serif: 'Nanum Myeongjo', 'AppleMyungjo', serif;
 
-  --sg-radius-sm: 3px;
-  --sg-radius-md: 4px;
-  --sg-content-width: 48rem;
+  --sg-width: 1160px;
+  --sg-gutter: 24px;
+  --sg-radius: 16px;
+  --sg-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --md-primary-fg-color: var(--sg-accent);
-  --md-primary-fg-color--light: var(--sg-accent-soft);
-  --md-primary-fg-color--dark: var(--sg-accent-deep);
+  --md-primary-fg-color: var(--sg-teal);
+  --md-primary-fg-color--light: var(--sg-mint);
+  --md-primary-fg-color--dark: var(--sg-teal-deep);
   --md-primary-bg-color: #ffffff;
-  --md-accent-fg-color: var(--sg-accent-deep);
-  --md-default-bg-color: var(--sg-surface);
+  --md-accent-fg-color: var(--sg-teal-deep);
+  --md-default-bg-color: #ffffff;
   --md-default-fg-color: var(--sg-ink);
-  --md-default-fg-color--light: var(--sg-body);
-  --md-default-fg-color--lighter: var(--sg-muted);
+  --md-default-fg-color--light: var(--sg-muted);
+  --md-default-fg-color--lighter: var(--sg-leader);
   --md-typeset-color: var(--sg-ink);
-  --md-typeset-a-color: var(--sg-accent-deep);
-  --md-code-bg-color: var(--sg-bg);
-  --md-code-fg-color: var(--sg-body);
+  --md-typeset-a-color: var(--sg-teal);
+  --md-text-font-family: var(--sg-sans);
 }
