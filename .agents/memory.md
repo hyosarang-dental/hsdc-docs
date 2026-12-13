@@ -13,9 +13,9 @@ Use this file as the first project-specific memory for Codex, Claude, and other 
 ## Common Workflow
 
 1. Edit source files under `docs/`, `mkdocs.yml`, `.github/`, or root docs.
-2. Run `.venv/bin/mkdocs build --strict`.
+2. Run `.venv\Scripts\python.exe -m mkdocs build --strict` (Windows clinic PC; PATH python is 3.7). Preview on port 8765.
 3. Commit focused changes.
-4. Push `main`; GitHub Actions deploys to GitHub Pages.
+4. Push `main` to `github` (deploys) and `clinic` (gitea, reachable only inside the clinic network).
 
 Do not manually edit `site/`; it is generated output.
 
@@ -28,56 +28,43 @@ Do not manually edit `site/`; it is generated output.
 
 ## Content Pages
 
-- `docs/index.md`: document-style home hub.
+- `docs/index.md`: home with guide cards.
 - `docs/certificates.md`: dental insurance document issuing guide.
 - `docs/certificate-fees.md`: certificate issuing fees from CSV.
 - `docs/non-covered-fees.md`: non-covered fee table from CSV.
 
+## Design
+
+Redesigned on 2026-12-13 to match the clinic's printed forms.
+
+- Colors: teal `#0E5B57`, mint `#CFE3DF`, ink `#1A1A1A`, grey `#555`.
+- Fonts: Nanum Myeongjo for headings and numbers, Noto Sans KR for body.
+- Korean text uses `word-break: keep-all`.
+- Home has a white hero; the other three pages have a teal band set by front matter (`band_title`, `band_intro`, `band_meta`), rendered by `overrides/main.html`.
+- Theme overrides live in `overrides/` (`main.html`, `partials/header.html`, `partials/footer.html`). Sidebars are removed.
+
 ## Stylesheet Layers
 
-Keep CSS split by responsibility:
+- `tokens.css`: font import, brand tokens, Material variables.
+- `base.css`: global type, header and search, teal band, footer, layout width.
+- `components.css`: chips, note box (`.sg-note`), buttons, label-plus-body split (`.sg-split`).
+- `home.css`, `certificates.css`: page only.
+- `fees.css`: dotted-leader price lists.
 
-- `docs/stylesheets/tokens.css`: fonts, design tokens, Material variables.
-- `docs/stylesheets/base.css`: global typography, header, nav, search, footer, admonitions.
-- `docs/stylesheets/components.css`: reusable `eyebrow`, `doc-meta`, `quick-jump`.
-- `docs/stylesheets/home.css`: home page only.
-- `docs/stylesheets/fees.css`: fee tables and price column behavior.
-- `docs/stylesheets/certificates.css`: certificates page only.
-- `docs/stylesheets/extra.css`: legacy placeholder only.
+## Fee Lists
 
-Use page scopes for page-specific UI:
+Fee data lives in `docs/data/Certificated-*.csv` and `docs/data/Noninsured-*.csv` (columns: name, unit, price, note).
 
-- `.page-home`
-- `.page-certificates`
-- `.page-fees`
+`hooks/fee_list.py` renders them at build time. A fee page lists categories in front matter and places `{{ fee_sections }}` in the body:
 
-## Fee Tables
-
-Fee data lives in `docs/data/*.csv`.
-
-- `*-Certificated.csv`: certificate fee tables.
-- `*-Noninsured.csv`: non-covered fee tables.
-
-For fee tables, wrap `read_csv()` in:
-
-```markdown
-<div class="fee-table" markdown>
-
-{{ read_csv('Some-File.csv') }}
-
-</div>
+```yaml
+fee_note_style: tag   # or note
+fee_categories:
+  - {id: implant, label: 임플란트, csv: Noninsured-Implant.csv}
+  - {id: cosmetic, label: 미용, csv: Noninsured-Cosmetic-Taxable.csv, side: 부가세 10% 포함, hide_notes: true}
 ```
 
-`docs/javascripts/fee-count.js`:
-
-- Counts rows after each `h2.fee-section`.
-- Adds `data-count`.
-- Finds the `비용` column.
-- Removes table-reader inline left alignment.
-- Adds `.price`.
-- Wraps numeric sequences in `.num`.
-
-CSS should style price cells through `.price`, not column-position selectors.
+The hook also fills the band's category chips with item counts. See `structure.md` for the full contract.
 
 ## Non-Covered CSV Ordering
 

@@ -88,14 +88,9 @@ CSV 규칙:
 - 비고가 비어 있거나 `-`, `—`이면 표시하지 않습니다.
 - `side`는 분류 제목 아래 틸색 한 줄, `hide_notes: true`는 그 분류의 비고를 숨깁니다.
 
-## 5. Data And Legacy Files
+## 5. Data Files
 
-정리 후보 (현재 빌드에서 쓰지 않음):
-
-- `docs/build_fees.py`
-- `docs/hooks/fees_hook.py`
-- `docs/data/certificate-fees.csv`
-- `docs/stylesheets/extra.css`
+운영 데이터는 `docs/data/Certificated-*.csv`와 `docs/data/Noninsured-*.csv`뿐입니다. 초기 단일 CSV 방식의 흔적(`build_fees.py`, `fees_hook.py`, `certificate-fees.csv`, `extra.css`)은 2026-12-13에 삭제했습니다.
 
 ## 6. Local Verification
 
